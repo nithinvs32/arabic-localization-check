@@ -63,6 +63,10 @@ def compare(source, target, path, findings):
     def add(severity, code, message):
         findings.append(Finding(severity, path, code, message))
 
+    # JSON has one number type. Keep booleans distinct from integers.
+    if type(source) in (int, float) and type(target) in (int, float):
+        return
+
     if type(source) is not type(target):
         add("error", "type-changed", f"Expected {type(source).__name__}, found {type(target).__name__}.")
         return
